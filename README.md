@@ -82,7 +82,7 @@ On macOS with Xcode, also run:
 bash scripts/check-apple.sh
 ```
 
-The package declares Swift tools 6.0 and Swift 6 language mode. CI targets Swift 6.0.3 on Linux and the installed Swift 6 toolchain on the macOS runner. Apple samples target iOS 17+ or macOS 14+ where applicable. See [setup and troubleshooting](docs/SETUP.md) and [Apple sample instructions](AppleExamples/README.md).
+The package declares Swift tools 6.0 and Swift 6 language mode. CI runs every example with Swift 6.0 and Swift 6.4 on Linux, and type-checks the Apple samples with the SDKs of Xcode 27. Apple samples target iOS 17+ or macOS 14+ where applicable. See [setup and troubleshooting](docs/SETUP.md) and [Apple sample instructions](AppleExamples/README.md).
 
 ## How to study
 
@@ -119,3 +119,5 @@ The [topic coverage map](docs/CURRICULUM.md) distinguishes implemented lessons f
 Corrections, clearer explanations, and focused examples are welcome. Read the [contribution guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [security policy](SECURITY.md) before opening an issue or pull request.
 
 Code and original lesson text are available under the [MIT license](LICENSE). External documentation remains under its respective owners’ terms. Swift and Apple framework names belong to their respective owners; this is an independent educational project.
+
+If the lessons help you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).

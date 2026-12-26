@@ -11,11 +11,15 @@ concurrency:
   cancel-in-progress: true
 jobs:
   portable:
-    name: Swift 6 / Linux
+    name: Swift ${{ matrix.swift }} / Linux
     runs-on: ubuntu-latest
-    container: swift:6.0.3-jammy
+    strategy:
+      fail-fast: false
+      matrix:
+        swift: ['6.0', '6.4']
+    container: swift:${{ matrix.swift }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install documentation checker runtime
         run: apt-get update && apt-get install -y --no-install-recommends python3
       - name: Toolchain
@@ -27,10 +31,10 @@ jobs:
       - name: Run capstone
         run: swift run study-planner
   apple:
-    name: Swift 6 / Apple SDKs
-    runs-on: macos-15
+    name: Xcode 27 / Apple SDKs
+    runs-on: xcode-27
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Toolchain
         run: swift --version
       - name: Build and test
